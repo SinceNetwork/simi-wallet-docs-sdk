@@ -1,0 +1,26 @@
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+
+# Signing keys & certificates
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.mobileprovision
+
+# Cloud / Firebase private configs
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Build & local caches
+node_modules/
+dist/
+build/
+.DS_Store
