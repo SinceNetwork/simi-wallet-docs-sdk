@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simi Wallet SDK — Demo</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0a0f0d;
+      color: #f3f4f6;
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: #121a16;
+      border: 1px solid #1f2e27;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    button {
+      background: #10b981;
+      color: #04140d;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 4px 6px 4px 0;
+    }
+    button.secondary {
+      background: #1f2e27;
+      color: #e5e7eb;
+    }
+    pre {
+      background: #050807;
+      border: 1px solid #1f2e27;
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <h1>Simi Wallet SDK Demo</h1>
+  <p>Works with or without the browser extension installed.</p>
+
+  <div class="card">
+    <button id="btnConnect">Connect EVM</button>
+    <button id="btnSwitch" class="secondary">Switch to Base (8453)</button>
+    <button id="btnSign" class="secondary">Sign Message</button>
+    <button id="btnSol" class="secondary">Connect Solana</button>
+    <button id="btnTron" class="secondary">Connect TRON</button>
+    <button id="btnTon" class="secondary">Connect TON</button>
+    <button id="btnDisconnect" class="secondary">Disconnect</button>
+  </div>
+
+  <div class="card">
+    <strong>Output</strong>
+    <pre id="output">Ready.</pre>
+  </div>
+
+  <!-- Official Simi Wallet SDK -->
+  <script
+    src="https://simiwallets.sincenetwork.com/sdk.js"
+    data-key="simi_pk_demo_replace_me"
+    data-chains="all"
+    data-chain="1"
+  ></script>
+  <script>
+    const out = document.getElementById('output');
+    const log = (label, data) => {
+      out.textContent = label + '\n' + (typeof data === 'string' ? data : JSON.stringify(data, null, 2));
+    };
+
+    const run = (label, fn) => async () => {
+      try {
+        const res = await fn();
+        log(label, res);
+      } catch (err) {
+        log(label + ' (Error ' + (err.code || '') + ')', err.message || String(err));
+      }
+    };
+
+    document.getElementById('btnConnect').onclick = run('Connected', () => window.SimiSDK.connect());
+    document.getElementById('btnSwitch').onclick = run('Switched Chain', () => window.SimiSDK.switchChain(8453));
+    document.getElementById('btnSign').onclick = run('Signature', () => window.SimiSDK.signMessage('Hello from Simi Wallet SDK Demo'));
+    document.getElementById('btnSol').onclick = run('Solana Connected', () => window.SimiSDK.solana.connect());
+    document.getElementById('btnTron').onclick = run('TRON Connected', () => window.SimiSDK.tron.connect());
+    document.getElementById('btnTon').onclick = run('TON Connected', () => window.SimiSDK.ton.connect());
+    document.getElementById('btnDisconnect').onclick = run('Disconnected', () => window.SimiSDK.disconnect().then(() => 'Session cleared'));
+  </script>
+</body>
+</html>
